@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — NexusPanel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Sidebar overlay (mobile) -->
+<div class="sidebar-overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo-row">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0d0d14" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/>
+          <line x1="12" y1="2" x2="12" y2="22"/>
+          <line x1="2" y1="8.5" x2="22" y2="8.5"/>
+        </svg>
+      </div>
+      <span class="logo-name">NexusPanel</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Utama</div>
+
+    <a class="nav-item active" href="#">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </a>
+    <a class="nav-item" href="#">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Analitik
+    </a>
+    <a class="nav-item" href="#">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Pesanan
+      <span class="nav-badge">12</span>
+    </a>
+    <a class="nav-item" href="#">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      Produk
+    </a>
+
+    <div class="nav-section-label">Kelola</div>
+
+    <a class="nav-item" href="#">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Pengguna
+    </a>
+    <a class="nav-item" href="#">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      Laporan
+    </a>
+    <a class="nav-item" href="#">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      Pengaturan
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-card" onclick="window.location.href='login.html'">
+      <div class="user-avatar">AD</div>
+      <div class="user-info">
+        <div class="user-name">Admin Nexus</div>
+        <div class="user-role">Super Admin</div>
+      </div>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    </div>
+  </div>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<main class="main">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title">Dashboard</div>
+      <div class="topbar-sub" id="dateStr">Selamat datang, Admin Nexus</div>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Cari sesuatu..."/>
+      </div>
+      <div class="icon-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="notif-dot"></div>
+      </div>
+      <div class="icon-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
+      <div class="icon-btn mobile-menu-btn" onclick="openSidebar()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Total Pendapatan</span>
+          <div class="stat-icon-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6"/></svg>
+          </div>
+        </div>
+        <div class="stat-value" id="rev">Rp 0</div>
+        <div class="stat-change up">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+          +18.2% dari bulan lalu
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Total Pengguna</span>
+          <div class="stat-icon-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+        </div>
+        <div class="stat-value" id="users">0</div>
+        <div class="stat-change up">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+          +9.4% dari bulan lalu
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Pesanan Baru</span>
+          <div class="stat-icon-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </div>
+        </div>
+        <div class="stat-value" id="orders">0</div>
+        <div class="stat-change down">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          -3.1% dari bulan lalu
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Tingkat Konversi</span>
+          <div class="stat-icon-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+        </div>
+        <div class="stat-value" id="cvr">0%</div>
+        <div class="stat-change up">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+          +2.7% dari bulan lalu
+        </div>
+      </div>
+    </div>
+
+    <!-- Middle row -->
+    <div class="mid-row">
+      <!-- Chart -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Pendapatan Bulanan</span>
+          <div style="display:flex;gap:16px;align-items:center;">
+            <span style="font-size:11px;color:var(--text);display:flex;align-items:center;gap:5px;"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--accent)"></span>2025</span>
+            <span style="font-size:11px;color:var(--text);display:flex;align-items:center;gap:5px;"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:rgba(71,255,232,0.5)"></span>2024</span>
+            <a href="#" class="panel-action">Lihat semua →</a>
+          </div>
+        </div>
+        <div class="chart-bars" id="chartBars"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px;padding:0 4px;">
+          <span style="font-size:10px;color:var(--text)">Jan</span>
+          <span style="font-size:10px;color:var(--text)">Feb</span>
+          <span style="font-size:10px;color:var(--text)">Mar</span>
+          <span style="font-size:10px;color:var(--text)">Apr</span>
+          <span style="font-size:10px;color:var(--text)">Mei</span>
+          <span style="font-size:10px;color:var(--text)">Jun</span>
+          <span style="font-size:10px;color:var(--text)">Jul</span>
+          <span style="font-size:10px;color:var(--text)">Agu</span>
+          <span style="font-size:10px;color:var(--text)">Sep</span>
+          <span style="font-size:10px;color:var(--text)">Okt</span>
+          <span style="font-size:10px;color:var(--text)">Nov</span>
+          <span style="font-size:10px;color:var(--text)">Des</span>
+        </div>
+      </div>
+
+      <!-- Activity -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Aktivitas Terbaru</span>
+          <a href="#" class="panel-action">Semua →</a>
+        </div>
+        <div class="activity-list" id="activityList"></div>
+      </div>
+    </div>
+
+    <!-- Bottom row -->
+    <div class="bottom-row">
+      <!-- Orders table -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Pesanan Terbaru</span>
+          <a href="#" class="panel-action">Lihat semua →</a>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Pelanggan</th>
+              <th>Produk</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Progress / Goals -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Target Bulanan</span>
+          <a href="#" class="panel-action">Edit →</a>
+        </div>
+        <div class="progress-list" id="progressList"></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // === Date ===
+  const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const now = new Date();
+  document.getElementById('dateStr').textContent =
+    `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+  // === Counter animation ===
+  function animateCount(el, target, prefix='', suffix='', duration=1500) {
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start = Math.min(start + step, target);
+      if (typeof target === 'number' && !Number.isInteger(target)) {
+        el.textContent = prefix + start.toFixed(1) + suffix;
+      } else {
+        el.textContent = prefix + Math.floor(start).toLocaleString('id') + suffix;
+      }
+      if (start >= target) clearInterval(timer);
+    }, 16);
+  }
+
+  animateCount(document.getElementById('rev'), 284750000, 'Rp ');
+  animateCount(document.getElementById('users'), 12489);
+  animateCount(document.getElementById('orders'), 3742);
+  animateCount(document.getElementById('cvr'), 4.7, '', '%');
+
+  // === Chart bars ===
+  const data2025 = [65,72,58,80,75,90,88,76,95,82,78,100];
+  const data2024 = [50,60,52,68,62,74,70,65,78,70,66,82];
+  const maxVal = Math.max(...data2025, ...data2024);
+  const chart = document.getElementById('chartBars');
+
+  data2025.forEach((v, i) => {
+    const h2025 = (v / maxVal * 100).toFixed(1);
+    const h2024 = (data2024[i] / maxVal * 100).toFixed(1);
+    const div = document.createElement('div');
+    div.className = 'bar-group';
+    div.innerHTML = `
+      <div class="bar-wrap">
+        <div class="bar primary" style="height:0%" data-h="${h2025}%"></div>
+        <div class="bar secondary" style="height:0%" data-h="${h2024}%"></div>
+      </div>`;
+    chart.appendChild(div);
+  });
+
+  setTimeout(() => {
+    document.querySelectorAll('.bar').forEach(b => {
+      b.style.transition = 'height 0.8s cubic-bezier(0.16,1,0.3,1)';
+      b.style.height = b.dataset.h;
+    });
+  }, 200);
+
+  // === Activity ===
+  const activities = [
+    { color: '#e8ff47', text: '<strong>Budi Santoso</strong> membuat pesanan baru #4872', time: '2 mnt' },
+    { color: '#47ffe8', text: '<strong>Siti Rahayu</strong> mendaftar sebagai anggota baru', time: '15 mnt' },
+    { color: '#ff6bdc', text: 'Pembayaran <strong>Rp 1.250.000</strong> berhasil dikonfirmasi', time: '1 jam' },
+    { color: '#a78bfa', text: '<strong>Ahmad Fauzi</strong> mengajukan refund #4865', time: '2 jam' },
+    { color: '#4ade80', text: 'Stok produk <strong>Laptop Pro X</strong> hampir habis', time: '4 jam' },
+    { color: '#facc15', text: 'Laporan bulanan <strong>Maret 2025</strong> tersedia', time: '1 hari' },
+  ];
+
+  const actList = document.getElementById('activityList');
+  activities.forEach(a => {
+    actList.innerHTML += `
+      <div class="activity-item">
+        <div class="activity-dot" style="background:${a.color}"></div>
+        <div class="activity-text">${a.text}</div>
+        <div class="activity-time">${a.time}</div>
+      </div>`;
+  });
+
+  // === Orders table ===
+  const orders = [
+    { name: 'Budi Santoso', initials: 'BS', color: '#e8ff47', product: 'Laptop Pro X', total: 'Rp 12.500.000', status: 'success', statusText: 'Selesai' },
+    { name: 'Siti Rahayu', initials: 'SR', color: '#47ffe8', product: 'Wireless Mouse', total: 'Rp 350.000', status: 'pending', statusText: 'Pending' },
+    { name: 'Ahmad Fauzi', initials: 'AF', color: '#ff6bdc', product: 'Monitor 4K', total: 'Rp 4.800.000', status: 'success', statusText: 'Selesai' },
+    { name: 'Maya Indah', initials: 'MI', color: '#a78bfa', product: 'Keyboard Mech', total: 'Rp 850.000', status: 'fail', statusText: 'Dibatalkan' },
+    { name: 'Reza Pradana', initials: 'RP', color: '#facc15', product: 'USB Hub 7-Port', total: 'Rp 220.000', status: 'pending', statusText: 'Pending' },
+  ];
+
+  const tbody = document.getElementById('ordersBody');
+  orders.forEach(o => {
+    tbody.innerHTML += `
+      <tr>
+        <td>
+          <div style="display:flex;align-items:center;gap:9px;">
+            <div class="avatar-sm" style="background:${o.color}">${o.initials}</div>
+            <span style="font-size:13px;">${o.name}</span>
+          </div>
+        </td>
+        <td style="color:var(--text);font-size:12px;">${o.product}</td>
+        <td style="font-weight:500;">${o.total}</td>
+        <td><span class="status-pill ${o.status}">${o.statusText}</span></td>
+      </tr>`;
+  });
+
+  // === Progress ===
+  const goals = [
+    { label: 'Target Pendapatan', val: 71, color: 'var(--accent)' },
+    { label: 'Pengguna Baru', val: 84, color: 'var(--accent2)' },
+    { label: 'Kepuasan Pelanggan', val: 92, color: '#4ade80' },
+    { label: 'Pesanan Terselesaikan', val: 63, color: 'var(--accent3)' },
+    { label: 'Konten Marketing', val: 45, color: '#a78bfa' },
+  ];
+
+  const progList = document.getElementById('progressList');
+  goals.forEach(g => {
+    progList.innerHTML += `
+      <div class="prog-item">
+        <div class="prog-header">
+          <span class="prog-label">${g.label}</span>
+          <span class="prog-val">${g.val}%</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:0%;background:${g.color}" data-w="${g.val}%"></div>
+        </div>
+      </div>`;
+  });
+
+  setTimeout(() => {
+    document.querySelectorAll('.prog-fill').forEach(el => {
+      el.style.width = el.dataset.w;
+    });
+  }, 400);
+
+  // === Mobile sidebar ===
+  function openSidebar() {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('overlay').classList.add('show');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('show');
+  }
+</script>
+</body>
+</html>
